@@ -7,6 +7,7 @@ import com.project.interview_ai.dto.auth.RegisterRequest;
 import com.project.interview_ai.entity.User;
 import com.project.interview_ai.repository.UserRepository;
 import com.project.interview_ai.service.AuthService;
+import com.project.interview_ai.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,7 @@ public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private  final JwtService jwtService;
 
     @Override
     public AuthResponse register(RegisterRequest request) {
@@ -42,8 +44,14 @@ public class AuthServiceImpl implements AuthService {
 
         userRepository.save(user);
 
+        String token = jwtService.generateToken(
+                user.getId(),
+                user.getEmail(),
+                user.getRole()
+        );
         return AuthResponse.builder()
                 .message("User registered successfully")
+                .token(token)
                 .build();
     }
 
@@ -67,8 +75,14 @@ public class AuthServiceImpl implements AuthService {
             throw new RuntimeException("Invalid credentials");
         }
 
+        String token = jwtService.generateToken(
+                user.getId(),
+                user.getEmail(),
+                user.getRole()
+        );
         return AuthResponse.builder()
                 .message("Login successful")
+                .token(token)
                 .build();
     }
 }

@@ -1,0 +1,44 @@
+package com.project.interview_ai.service.impl;
+
+import com.project.interview_ai.service.JwtService;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.util.Date;
+
+@Service
+public class JwtServiceImpl  implements JwtService {
+
+    @Value("${JWT_SECRET}")
+    private String secret;
+
+    @Override
+    public String generateToken(
+            String userId,
+            String email,
+            String role
+    ) {
+
+        SecretKey key = Keys.hmacShaKeyFor(
+                secret.getBytes(StandardCharsets.UTF_8)
+        );
+
+        return Jwts.builder()
+                .subject(userId)
+                .claim("email", email)
+                .claim("role", role)
+                .issuedAt(new Date())
+                .expiration(
+                        new Date(
+                                System.currentTimeMillis()
+                                        + 1000 * 60 * 60 * 24
+                        )
+                )
+                .signWith(key)
+                .compact();
+    }
+}
