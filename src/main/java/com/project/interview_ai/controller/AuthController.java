@@ -5,7 +5,7 @@ import com.project.interview_ai.dto.auth.AuthResponse;
 import com.project.interview_ai.dto.auth.LoginRequest;
 import com.project.interview_ai.dto.auth.RegisterRequest;
 
-import com.project.interview_ai.repository.UserRepository;
+
 import com.project.interview_ai.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
-    private final UserRepository userRepository;
 
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(
@@ -40,4 +39,6 @@ public class AuthController {
 
         return ResponseEntity.ok(response);
     }
+
+
 }

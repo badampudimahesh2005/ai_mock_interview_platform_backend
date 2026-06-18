@@ -41,4 +41,37 @@ public class JwtServiceImpl  implements JwtService {
                 .signWith(key)
                 .compact();
     }
+
+    private SecretKey getSigningKey(){
+        return Keys.hmacShaKeyFor(
+                secret.getBytes(StandardCharsets.UTF_8)
+        );
+    }
+
+    @Override
+    public String extractUserId(String token){
+
+        return Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+
+    }
+
+    @Override
+    public boolean isTokenValid(String token){
+
+       try{
+          Jwts.parser()
+                   .verifyWith(getSigningKey())
+                   .build()
+                   .parseSignedClaims(token);
+
+          return true;
+       }catch (Exception e){
+           return  false;
+       }
+    }
 }
