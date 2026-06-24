@@ -3,6 +3,7 @@ package com.project.interview_ai.controller;
 
 import com.project.interview_ai.dto.auth.AuthResponse;
 import com.project.interview_ai.dto.auth.LoginRequest;
+import com.project.interview_ai.dto.auth.RefreshTokenRequest;
 import com.project.interview_ai.dto.auth.RegisterRequest;
 
 
@@ -40,5 +41,12 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthResponse> refreshToken(@RequestBody RefreshTokenRequest request) {
+
+        return ResponseEntity.ok(
+                authService.refreshToken(request)
+        );
+    }
 
 }

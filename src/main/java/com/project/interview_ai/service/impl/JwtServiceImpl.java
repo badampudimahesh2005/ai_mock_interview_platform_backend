@@ -16,16 +16,20 @@ public class JwtServiceImpl  implements JwtService {
     @Value("${JWT_SECRET}")
     private String secret;
 
+    private SecretKey getSigningKey(){
+        return Keys.hmacShaKeyFor(
+                secret.getBytes(StandardCharsets.UTF_8)
+        );
+    }
+
     @Override
-    public String generateToken(
+    public String generateAccessToken(
             String userId,
             String email,
             String role
     ) {
 
-        SecretKey key = Keys.hmacShaKeyFor(
-                secret.getBytes(StandardCharsets.UTF_8)
-        );
+        SecretKey key = getSigningKey();
 
         return Jwts.builder()
                 .subject(userId)
@@ -35,18 +39,31 @@ public class JwtServiceImpl  implements JwtService {
                 .expiration(
                         new Date(
                                 System.currentTimeMillis()
-                                        + 1000 * 60 * 60 * 24
+                                        + 1000 * 60 * 15
                         )
                 )
                 .signWith(key)
                 .compact();
     }
 
-    private SecretKey getSigningKey(){
-        return Keys.hmacShaKeyFor(
-                secret.getBytes(StandardCharsets.UTF_8)
-        );
+    @Override
+    public String generateRefreshToken(
+            String userId
+    ) {
+
+        return Jwts.builder()
+                .subject(userId)
+                .issuedAt(new Date())
+                .expiration(
+                        new Date(
+                                System.currentTimeMillis()
+                                        + 1000L * 60 * 60 * 24 * 7
+                        )
+                )
+                .signWith(getSigningKey())
+                .compact();
     }
+
 
     @Override
     public String extractUserId(String token){
