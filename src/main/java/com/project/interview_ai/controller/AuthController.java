@@ -1,10 +1,7 @@
 package com.project.interview_ai.controller;
 
 
-import com.project.interview_ai.dto.auth.AuthResponse;
-import com.project.interview_ai.dto.auth.LoginRequest;
-import com.project.interview_ai.dto.auth.RefreshTokenRequest;
-import com.project.interview_ai.dto.auth.RegisterRequest;
+import com.project.interview_ai.dto.auth.*;
 
 
 import com.project.interview_ai.service.AuthService;
@@ -47,6 +44,14 @@ public class AuthController {
         return ResponseEntity.ok(
                 authService.refreshToken(request)
         );
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout(@RequestBody LogoutRequest request) {
+
+        authService.logout(request);
+
+        return ResponseEntity.ok("Logged out successfully");
     }
 
 }

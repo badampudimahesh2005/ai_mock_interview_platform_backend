@@ -1,10 +1,7 @@
 package com.project.interview_ai.service.impl;
 
 
-import com.project.interview_ai.dto.auth.AuthResponse;
-import com.project.interview_ai.dto.auth.LoginRequest;
-import com.project.interview_ai.dto.auth.RefreshTokenRequest;
-import com.project.interview_ai.dto.auth.RegisterRequest;
+import com.project.interview_ai.dto.auth.*;
 import com.project.interview_ai.entity.RefreshToken;
 import com.project.interview_ai.entity.User;
 import com.project.interview_ai.exception.InvalidCredentialsException;
@@ -168,5 +165,18 @@ public class AuthServiceImpl implements AuthService {
                 .accessToken(newAccessToken)
                 .refreshToken(request.getRefreshToken())
                 .build();
+    }
+
+
+    @Override
+    public void logout(LogoutRequest request) {
+
+        RefreshToken refreshToken = refreshTokenRepository
+                        .findByToken(request.getRefreshToken())
+                        .orElseThrow(
+                                () -> new InvalidCredentialsException("Invalid refresh token")
+                        );
+
+        refreshTokenRepository.delete(refreshToken);
     }
 }
