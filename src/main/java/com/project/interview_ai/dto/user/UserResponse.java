@@ -4,6 +4,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @Builder
@@ -16,4 +18,14 @@ public class UserResponse {
     private String email;
 
     private String role;
+
+    private String profileImage;
+
+    private String bio;
+
+    private String targetRole;
+
+    private List<String> skills;
+
+    private Integer experienceYears;
 }

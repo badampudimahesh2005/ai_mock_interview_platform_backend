@@ -4,6 +4,7 @@ package com.project.interview_ai.service.impl;
 import com.project.interview_ai.dto.auth.*;
 import com.project.interview_ai.entity.RefreshToken;
 import com.project.interview_ai.entity.User;
+import com.project.interview_ai.enums.Role;
 import com.project.interview_ai.exception.InvalidCredentialsException;
 import com.project.interview_ai.exception.UserAlreadyExistsException;
 import com.project.interview_ai.repository.RefreshTokenRepository;
@@ -42,37 +43,37 @@ public class AuthServiceImpl implements AuthService {
                                 request.getPassword()
                         )
                 )
-                .role("USER")
+                .role(Role.USER)
                 .createdAt(LocalDateTime.now())
                 .updatedAt(LocalDateTime.now())
                 .build();
 
-        userRepository.save(user);
+        User savedUser = userRepository.save(user);
 
 
         String accessToken =
                 jwtService.generateAccessToken(
-                        user.getId(),
-                        user.getEmail(),
-                        user.getRole()
+                        savedUser.getId(),
+                        savedUser.getEmail(),
+                        savedUser.getRole().name()
                 );
 
         String refreshToken =
                 jwtService.generateRefreshToken(
-                        user.getId()
+                        savedUser.getId()
                 );
 
         RefreshToken refreshTokenEntity =
                 RefreshToken.builder()
                         .token(refreshToken)
-                        .userId(user.getId())
+                        .userId(savedUser.getId())
                         .expiryDate(
                                 LocalDateTime.now().plusDays(7)
                         )
                         .build();
 
         refreshTokenRepository.deleteByUserId(
-                user.getId()
+                savedUser.getId()
         );
 
         refreshTokenRepository.save(
@@ -80,7 +81,7 @@ public class AuthServiceImpl implements AuthService {
         );
 
         return AuthResponse.builder()
-                .message("Login successful")
+                .message("User registered  successful")
                 .accessToken(accessToken)
                 .refreshToken(refreshToken)
                 .build();
@@ -112,7 +113,7 @@ public class AuthServiceImpl implements AuthService {
                 jwtService.generateAccessToken(
                         user.getId(),
                         user.getEmail(),
-                        user.getRole()
+                        user.getRole().name()
                 );
 
         String refreshToken =
@@ -150,14 +151,20 @@ public class AuthServiceImpl implements AuthService {
         RefreshToken storedToken = refreshTokenRepository.findByToken(request.getRefreshToken())
                 .orElseThrow(() -> new InvalidCredentialsException("Invalid refresh token"));
 
+        if (storedToken.getExpiryDate().isBefore(LocalDateTime.now())) {
+            refreshTokenRepository.delete(storedToken);
+            throw new InvalidCredentialsException("Refresh token expired");
+        }
+
         User user = userRepository
                         .findById(storedToken.getUserId())
                         .orElseThrow(() -> new RuntimeException("User not found"));
+
         String newAccessToken =
                 jwtService.generateAccessToken(
                         user.getId(),
                         user.getEmail(),
-                        user.getRole()
+                        user.getRole().name()
                 );
 
         return AuthResponse.builder()

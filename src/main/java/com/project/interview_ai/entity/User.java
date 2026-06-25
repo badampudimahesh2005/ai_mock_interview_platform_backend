@@ -1,10 +1,12 @@
 package com.project.interview_ai.entity;
 
+import com.project.interview_ai.enums.Role;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Document(collection = "users")
 @Getter
@@ -23,7 +25,17 @@ public class User {
 
     private String password;
 
-    private String role;
+    private Role role;
+
+    private String profileImage;
+
+    private String bio;
+
+    private String targetRole;
+
+    private List<String> skills;
+
+    private Integer experienceYears;
 
     private LocalDateTime createdAt;
 
