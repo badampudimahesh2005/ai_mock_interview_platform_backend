@@ -1,10 +1,13 @@
 package com.project.interview_ai.controller;
 
+import com.project.interview_ai.dto.user.ChangePasswordRequest;
 import com.project.interview_ai.dto.user.UpdateProfileRequest;
 import com.project.interview_ai.dto.user.UserResponse;
 import com.project.interview_ai.entity.User;
 import com.project.interview_ai.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -35,11 +38,23 @@ public class UserController {
     }
 
     @PutMapping("/profile")
-    public UserResponse updateProfile(
-            Authentication authentication,
-            @RequestBody UpdateProfileRequest request
-    ) {
+    public UserResponse updateProfile(Authentication authentication, @Valid @RequestBody UpdateProfileRequest request) {
 
-        return userService.updateProfile(authentication, request);
+        User currentUser = (User) authentication.getPrincipal();
+
+        return userService.updateProfile(
+                currentUser.getId(),
+                request
+        );
+    }
+
+    @PutMapping("/password")
+    public ResponseEntity<String> changePassword(Authentication authentication, @Valid @RequestBody ChangePasswordRequest request) {
+
+        User currentUser = (User) authentication.getPrincipal();
+
+        userService.changePassword(currentUser.getId(), request);
+
+        return ResponseEntity.ok("Password changed successfully");
     }
 }

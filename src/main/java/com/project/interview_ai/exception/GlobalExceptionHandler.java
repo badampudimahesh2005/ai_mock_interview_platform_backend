@@ -36,5 +36,17 @@ public class GlobalExceptionHandler {
     }
 
 //    @ExceptionHandler(MethodArgumentNotValidException.class)
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResourceNotFound(ResourceNotFoundException ex){
+        return  ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(
+                        ErrorResponse.builder()
+                                .success(false)
+                                .message(ex.getMessage())
+                                .build()
+                );
+    }
     
 }

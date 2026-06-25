@@ -2,9 +2,7 @@ package com.project.interview_ai.exception;
 
 public class InvalidCredentialsException extends RuntimeException {
 
-    public InvalidCredentialsException(
-            String message
-    ) {
+    public InvalidCredentialsException(String message) {
         super(message);
     }
 }
