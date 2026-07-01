@@ -48,5 +48,18 @@ public class GlobalExceptionHandler {
                                 .build()
                 );
     }
+
+    @ExceptionHandler(InvalidFileException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidFile(InvalidFileException ex) {
+
+        return ResponseEntity
+                .badRequest()
+                .body(
+                        ErrorResponse.builder()
+                                .success(false)
+                                .message(ex.getMessage())
+                                .build()
+                );
+    }
     
 }
