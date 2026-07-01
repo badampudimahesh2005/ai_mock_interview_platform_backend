@@ -4,6 +4,7 @@ import com.project.interview_ai.exception.InvalidFileException;
 import com.project.interview_ai.exception.ResourceNotFoundException;
 import com.project.interview_ai.resume.dto.ResumeResponse;
 import com.project.interview_ai.resume.entity.Resume;
+import com.project.interview_ai.resume.extractor.ResumeTextExtractor;
 import com.project.interview_ai.resume.mapper.ResumeMapper;
 import com.project.interview_ai.resume.repository.ResumeRepository;
 import com.project.interview_ai.resume.service.ResumeService;
@@ -23,8 +24,8 @@ import java.util.Optional;
 public class ResumeServiceImpl implements ResumeService {
 
     private final ResumeRepository resumeRepository;
-
     private final StorageService storageService;
+    private final ResumeTextExtractor resumeTextExtractor;
 
     @Override
     public ResumeResponse uploadResume(String userId, MultipartFile file) throws IOException {
@@ -39,7 +40,9 @@ public class ResumeServiceImpl implements ResumeService {
                         CloudinaryFolders.RESUMES
                 );
 
-        Resume resume = saveResume(userId, uploaded);
+        String extractedText = resumeTextExtractor.extractText(file);
+
+        Resume resume = saveResume(userId, uploaded, extractedText);
 
         return ResumeMapper.toResponse(resume);
     }
@@ -62,12 +65,9 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     @Override
-    public void deleteResume(
-            String userId
-    ) throws IOException {
+    public void deleteResume(String userId) throws IOException {
 
-        Resume resume =
-                resumeRepository.findByUserId(userId)
+        Resume resume = resumeRepository.findByUserId(userId)
                         .orElseThrow(
                                 () -> new ResourceNotFoundException("Resume not found")
                         );
@@ -129,16 +129,14 @@ public class ResumeServiceImpl implements ResumeService {
 
     }
 
-    private Resume saveResume(
-            String userId,
-            FileUploadResponse uploaded
-    ){
+    private Resume saveResume(String userId, FileUploadResponse uploaded, String extractedText){
 
         Resume resume =
                 Resume.builder()
                         .userId(userId)
                         .resumeUrl(uploaded.getUrl())
                         .publicId(uploaded.getPublicId())
+                        .extractedText(extractedText)
                         .uploadedAt(LocalDateTime.now())
                         .updatedAt(LocalDateTime.now())
                         .build();
