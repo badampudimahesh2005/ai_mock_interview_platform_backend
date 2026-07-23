@@ -1,6 +1,6 @@
 package com.project.interview_ai.resume.controller;
 
-import com.project.interview_ai.entity.User;
+import com.project.interview_ai.user.entity.User;
 import com.project.interview_ai.resume.dto.ResumeResponse;
 import com.project.interview_ai.resume.service.ResumeService;
 import lombok.RequiredArgsConstructor;

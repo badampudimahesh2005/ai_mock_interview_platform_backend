@@ -1,6 +1,6 @@
-package com.project.interview_ai.service;
+package com.project.interview_ai.auth.service;
 
-import com.project.interview_ai.dto.auth.*;
+import com.project.interview_ai.auth.dto.*;
 
 public interface AuthService {
 

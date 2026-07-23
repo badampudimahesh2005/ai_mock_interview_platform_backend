@@ -1,4 +1,4 @@
-package com.project.interview_ai.enums;
+package com.project.interview_ai.user.enums;
 
 public enum Role {
     USER,

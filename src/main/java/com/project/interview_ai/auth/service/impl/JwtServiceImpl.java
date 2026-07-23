@@ -1,6 +1,6 @@
-package com.project.interview_ai.service.impl;
+package com.project.interview_ai.auth.service.impl;
 
-import com.project.interview_ai.service.JwtService;
+import com.project.interview_ai.auth.service.JwtService;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;

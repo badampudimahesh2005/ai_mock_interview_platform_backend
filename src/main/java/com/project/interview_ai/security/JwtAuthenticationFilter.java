@@ -1,8 +1,8 @@
 package com.project.interview_ai.security;
 
-import com.project.interview_ai.entity.User;
-import com.project.interview_ai.repository.UserRepository;
-import com.project.interview_ai.service.JwtService;
+import com.project.interview_ai.user.entity.User;
+import com.project.interview_ai.user.repository.UserRepository;
+import com.project.interview_ai.auth.service.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,7 +16,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.List;
 
 @Component

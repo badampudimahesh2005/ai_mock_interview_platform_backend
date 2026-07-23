@@ -1,10 +1,10 @@
-package com.project.interview_ai.controller;
+package com.project.interview_ai.auth.controller;
 
 
-import com.project.interview_ai.dto.auth.*;
+import com.project.interview_ai.auth.dto.*;
 
 
-import com.project.interview_ai.service.AuthService;
+import com.project.interview_ai.auth.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 

@@ -1,16 +1,16 @@
-package com.project.interview_ai.service.impl;
+package com.project.interview_ai.auth.service.impl;
 
 
-import com.project.interview_ai.dto.auth.*;
-import com.project.interview_ai.entity.RefreshToken;
-import com.project.interview_ai.entity.User;
-import com.project.interview_ai.enums.Role;
+import com.project.interview_ai.auth.dto.*;
+import com.project.interview_ai.auth.entity.RefreshToken;
+import com.project.interview_ai.user.entity.User;
+import com.project.interview_ai.user.enums.Role;
 import com.project.interview_ai.exception.InvalidCredentialsException;
 import com.project.interview_ai.exception.UserAlreadyExistsException;
-import com.project.interview_ai.repository.RefreshTokenRepository;
-import com.project.interview_ai.repository.UserRepository;
-import com.project.interview_ai.service.AuthService;
-import com.project.interview_ai.service.JwtService;
+import com.project.interview_ai.auth.repository.RefreshTokenRepository;
+import com.project.interview_ai.user.repository.UserRepository;
+import com.project.interview_ai.auth.service.AuthService;
+import com.project.interview_ai.auth.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

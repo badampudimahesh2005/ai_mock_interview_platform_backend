@@ -1,4 +1,4 @@
-package com.project.interview_ai.dto.user;
+package com.project.interview_ai.user.dto;
 
 import lombok.Builder;
 import lombok.Getter;

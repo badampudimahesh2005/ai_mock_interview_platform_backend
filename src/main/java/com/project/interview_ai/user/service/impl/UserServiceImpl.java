@@ -1,16 +1,15 @@
-package com.project.interview_ai.service.impl;
+package com.project.interview_ai.user.service.impl;
 
-import com.project.interview_ai.dto.user.ChangePasswordRequest;
-import com.project.interview_ai.dto.user.UpdateProfileRequest;
-import com.project.interview_ai.dto.user.UserResponse;
-import com.project.interview_ai.entity.User;
+import com.project.interview_ai.user.dto.ChangePasswordRequest;
+import com.project.interview_ai.user.dto.UpdateProfileRequest;
+import com.project.interview_ai.user.dto.UserResponse;
+import com.project.interview_ai.user.entity.User;
 import com.project.interview_ai.exception.InvalidCredentialsException;
 import com.project.interview_ai.exception.ResourceNotFoundException;
-import com.project.interview_ai.repository.RefreshTokenRepository;
-import com.project.interview_ai.repository.UserRepository;
-import com.project.interview_ai.service.UserService;
+import com.project.interview_ai.auth.repository.RefreshTokenRepository;
+import com.project.interview_ai.user.repository.UserRepository;
+import com.project.interview_ai.user.service.UserService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

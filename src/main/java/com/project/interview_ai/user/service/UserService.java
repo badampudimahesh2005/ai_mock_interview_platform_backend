@@ -1,9 +1,8 @@
-package com.project.interview_ai.service;
+package com.project.interview_ai.user.service;
 
-import com.project.interview_ai.dto.user.ChangePasswordRequest;
-import com.project.interview_ai.dto.user.UpdateProfileRequest;
-import com.project.interview_ai.dto.user.UserResponse;
-import org.springframework.security.core.Authentication;
+import com.project.interview_ai.user.dto.ChangePasswordRequest;
+import com.project.interview_ai.user.dto.UpdateProfileRequest;
+import com.project.interview_ai.user.dto.UserResponse;
 
 public interface UserService {
 

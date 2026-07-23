@@ -1,4 +1,4 @@
-package com.project.interview_ai.dto.auth;
+package com.project.interview_ai.auth.dto;
 
 import lombok.Getter;
 import lombok.Setter;

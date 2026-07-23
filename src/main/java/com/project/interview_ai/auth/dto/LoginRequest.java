@@ -1,4 +1,4 @@
-package com.project.interview_ai.dto.auth;
+package com.project.interview_ai.auth.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

@@ -1,6 +1,6 @@
-package com.project.interview_ai.repository;
+package com.project.interview_ai.auth.repository;
 
-import com.project.interview_ai.entity.RefreshToken;
+import com.project.interview_ai.auth.entity.RefreshToken;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.Optional;

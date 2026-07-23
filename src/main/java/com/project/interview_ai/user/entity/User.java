@@ -1,6 +1,6 @@
-package com.project.interview_ai.entity;
+package com.project.interview_ai.user.entity;
 
-import com.project.interview_ai.enums.Role;
+import com.project.interview_ai.user.enums.Role;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;

@@ -1,4 +1,4 @@
-package com.project.interview_ai.dto.user;
+package com.project.interview_ai.user.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

@@ -61,5 +61,20 @@ public class GlobalExceptionHandler {
                                 .build()
                 );
     }
+
+
+    @ExceptionHandler(AIProcessingException.class)
+    public ResponseEntity<ErrorResponse> handleAIProcessing(AIProcessingException ex){
+
+        return ResponseEntity
+                .internalServerError()
+                .body(
+                        ErrorResponse.builder()
+                                .success(false)
+                                .message(ex.getMessage())
+                                .build()
+                );
+
+    }
     
 }

@@ -1,4 +1,4 @@
-package com.project.interview_ai.entity;
+package com.project.interview_ai.auth.entity;
 
 import lombok.*;
 import org.springframework.data.annotation.Id;

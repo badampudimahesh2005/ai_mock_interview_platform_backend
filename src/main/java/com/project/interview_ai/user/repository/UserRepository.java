@@ -1,6 +1,6 @@
-package com.project.interview_ai.repository;
+package com.project.interview_ai.user.repository;
 
-import com.project.interview_ai.entity.User;
+import com.project.interview_ai.user.entity.User;
 import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.Optional;

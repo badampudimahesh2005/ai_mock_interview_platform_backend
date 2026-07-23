@@ -1,4 +1,4 @@
-package com.project.interview_ai.service;
+package com.project.interview_ai.auth.service;
 
 public interface JwtService {
 

@@ -1,4 +1,4 @@
-package com.project.interview_ai.controller;
+package com.project.interview_ai.auth.controller;
 
 
 import org.springframework.web.bind.annotation.GetMapping;
